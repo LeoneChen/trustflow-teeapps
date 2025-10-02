@@ -65,8 +65,11 @@ void LocalTaskConfig::SetFromJson(const std::string& local_task_config_json) {
   doc.Parse(local_task_config_json.c_str());
   YACL_ENFORCE(!doc.HasParseError(), "failed to parse local_task_config_json");
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdangling-reference"
   const rapidjson::Value& task_input_config =
       GetValueByKey(doc, kTaskInputConfig);
+#pragma GCC diagnostic pop
 
   std::string tee_task_config_str;
   GetJsonStrFromJsonValue(GetValueByKey(task_input_config, kTeeTaskConfig),

@@ -25,7 +25,7 @@ namespace utils {
 namespace {
 constexpr int kMaxBufferSize = 4096;  // 4KB
 
-using UniqueFile = std::unique_ptr<FILE, decltype(&std::fclose)>;
+using UniqueFile = std::unique_ptr<FILE, int (*)(FILE*)>;
 
 }  // namespace
 
